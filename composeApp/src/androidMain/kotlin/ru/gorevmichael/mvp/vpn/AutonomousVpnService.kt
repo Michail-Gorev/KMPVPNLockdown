@@ -67,16 +67,17 @@ class AutonomousVpnService : VpnService() {
             }
             ACTION_DISCONNECT -> stopVpn()
             else -> {
-                // Запуск через Always-On VPN системы
-                if (intent?.getBooleanExtra(EXTRA_ALWAYS_ON_START, false) == true) {
-                    println("AutonomousVpnService: Started by Always-On VPN system")
-                    establishVpn(VpnConfig(blockAll = false))
-                }
-                // Автозапуск при загрузке
-                else if (intent?.getBooleanExtra(EXTRA_AUTO_START, false) == true) {
-                    println("AutonomousVpnService: Auto-start after boot")
-                    establishVpn(VpnConfig(blockAll = true))
-                }
+                establishVpn(VpnConfig(blockAll = false))
+//                // Запуск через Always-On VPN системы
+//                if (intent?.getBooleanExtra(EXTRA_ALWAYS_ON_START, false) == true) {
+//                    println("AutonomousVpnService: Started by Always-On VPN system")
+//                    establishVpn(VpnConfig(blockAll = false))
+//                }
+//                // Автозапуск при загрузке
+//                else if (intent?.getBooleanExtra(EXTRA_AUTO_START, false) == true) {
+//                    println("AutonomousVpnService: Auto-start after boot")
+//                    establishVpn(VpnConfig(blockAll = true))
+//                }
             }
         }
         return START_STICKY
@@ -163,12 +164,10 @@ class AutonomousVpnService : VpnService() {
                 // Проверяем состояние системного Always-On
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                     try {
-                        val vpnService = getSystemService(VpnService::class.java)
-                        if (!vpnService.isAlwaysOn) {
-                            println("AutonomousVpnService: Always-On disabled, stopping VPN")
-                            break
-                        }
+                        println("vpnService.isAlwaysOn: ${this.isAlwaysOn}")
+                        println("vpnService.isLockdownEnabled: ${this.isLockdownEnabled}")
                     } catch (e: Exception) {
+                        e.printStackTrace()
                         // Ignore
                     }
                 }

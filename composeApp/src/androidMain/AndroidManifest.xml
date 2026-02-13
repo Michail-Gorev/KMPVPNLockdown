@@ -25,20 +25,15 @@
             </intent-filter>
         </activity>
 
-        <service
-            android:name=".vpn.AutonomousVpnService"
+        <service android:name=".vpn.AutonomousVpnService"
             android:exported="false"
-            android:foregroundServiceType="specialUse"
-            android:permission="android.permission.BIND_VPN_SERVICE">
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="specialUse">
             <intent-filter>
                 <action android:name="android.net.VpnService"/>
             </intent-filter>
-            <meta-data
-                android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
+            <meta-data android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
                 android:value="true"/>
-            <property
-                android:name="android.foreground_service_type.specialUse.allow"
-                android:value="vpn"/>
         </service>
 
         <receiver
