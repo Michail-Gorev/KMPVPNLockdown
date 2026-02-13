@@ -32,9 +32,9 @@ class VpnController(private val context: Context) {
     val status: StateFlow<VpnStatus> = _status
 
     init {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ensureVpnProfileProvisioned()
-        }
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+//            ensureVpnProfileProvisioned()
+//        }
         updateSystemVpnStatus()
     }
 
